@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(270deg, #ff0080, #7928ca, #00c6ff);
+  background-size: 600% 600%;
+  animation: bgMove 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+@keyframes bgMove {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.dashboard {
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  width: 95%;
+  max-width: 420px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.logo {
+  text-align: center;
+}
+
+.logo img {
+  width: 110px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+  100% {transform: scale(1);}
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.payment {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.payment h3 {
+  margin: 0 0 8px;
+}
+
+.payment p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.btn-copy {
+  margin-top: 8px;
+  padding: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(45deg,#00ffcc,#00c6ff);
+  color: #000;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-copy:hover {
+  transform: scale(1.05);
+}
+
+.qris img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.audio-alert {
+  display: none;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.audio-alert button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: none;
+  background: #ffcc00;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+  <div class="logo">
+    <img src="https://uncomfortable-coral-fikl2zkpml.edgeone.app/20260127_210914.jpg" alt="Logo">
+  </div>
+
+  <h1>PAYMENT DASHBOARD</h1>
+
+  <div class="payment">
+    <h3>DANA</h3>
+    <p>083182576621</p>
+    <p>A/N: SURYANITA</p>
+    <button class="btn-copy" onclick="copyText('083182576621')">SALIN NOMOR</button>
+  </div>
+
+  <div class="payment">
+    <h3>GOPAY</h3>
+    <p>083182576621</p>
+    <p>A/N: SURYANITA</p>
+    <button class="btn-copy" onclick="copyText('083182576621')">SALIN NOMOR</button>
+  </div>
+
+  <div class="payment">
+    <h3>OVO</h3>
+    <p>TIDAK ADA</p>
+  </div>
+
+  <div class="payment qris">
+    <h3>QRIS</h3>
+    <img src="https://kuentyg.edgeone.app/20260127_191606.jpg" alt="QRIS">
+  </div>
+
+  <div class="audio-alert" id="audioAlert">
+    <p>🔊 Klik untuk memutar lagu</p>
+    <button onclick="playAudio()">PLAY AUDIO</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://weekly-azure-datk7hlz08.edgeone.app/DJ%20BETTER%20WHEN%20I%27M%20DANCING__MEGHAN%20TRAINOR%20_%20VIRAL%20TIKTOK%20-%20KHARIS%20SOPAN%20RMX__%20[Yn8kZKDPFqg].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("bgMusic");
+const alertBox = document.getElementById("audioAlert");
+
+window.addEventListener("load", () => {
+  audio.play().catch(() => {
+    alertBox.style.display = "block";
+  });
+});
+
+function playAudio() {
+  audio.play();
+  alertBox.style.display = "none";
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert("Nomor berhasil disalin!");
+}
+</script>
+
+</body>
+  </html>
+      
